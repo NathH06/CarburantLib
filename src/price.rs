@@ -1,4 +1,4 @@
-use serde_json::Value;
+use crate::data::Station;
 
 #[derive(Default)]
 pub struct CarburantStruct {
@@ -11,33 +11,32 @@ pub struct CarburantStruct {
     pub prix: f64
 }
 
-pub fn get_lower_price(stations: &[Value], carburant_type: &str) -> CarburantStruct {
-    let carb_option: &str = match carburant_type {
-        "Gazole" => "gazole_prix",
-        "SP95" => "sp95_prix",
-        "SP98" => "sp98_prix",
-        "E10" => "e10_prix",
-        "E85" => "e85_prix",
-        "GPLc" => "gplc_prix",
-        _ => return CarburantStruct::default()
-    };
-
+pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantStruct {
     stations.iter().filter_map(|station| {
-        let price:f64 = station.get(carb_option)?.as_f64()?;
-        let is_dispo = station.get("carburants_disponibles")?.as_array()?.iter().any(|it| it.as_str() == Some(carburant_type));
+        let price = match carburant_type {
+            "Gazole" => station.gazole_prix,
+            "SP95" => station.sp95_prix,
+            "SP98" => station.sp98_prix,
+            "E10" => station.e10_prix,
+            "E85" => station.e85_prix,
+            "GPLc" => station.gplc_prix,
+            _ => return None,
+        }?;
 
-        if !is_dispo {
-            return None;
-        }
+        let is_dispo = station.carburants_disponibles
+            .as_ref()?
+            .iter()
+            .any(|fuel| fuel == carburant_type);
 
-        Some((price, station))
-    }).min_by(|(price_a, _), (price_b, _)| price_a.total_cmp(price_b)).map(|(price, station)| CarburantStruct {
-        adresse: station.get("adresse").and_then(|v| v.as_str()).unwrap_or("").to_string(),
+        is_dispo.then_some((price, station))
+    }).min_by(|(price_a, _), (price_b, _)| price_a.total_cmp(price_b))
+    .map(|(price, station)| CarburantStruct {
+        adresse: station.adresse.clone().unwrap_or_default(),
         disponibility: true,
         type_name: carburant_type.to_string(),
         prix: price,
-        ville: station.get("ville").and_then(|v| v.as_str()).unwrap_or("").to_string(),
-        lat: station.get("latitude").and_then(|v| v.as_str()).unwrap_or("").to_string(),
-        long: station.get("longitude").and_then(|v| v.as_str()).unwrap_or("").to_string(),
+        ville: station.ville.clone().unwrap_or_default(),
+        lat: station.latitude.clone().unwrap_or_default(),
+        long: station.longitude.clone().unwrap_or_default(),
     }).unwrap_or_default()
 }
