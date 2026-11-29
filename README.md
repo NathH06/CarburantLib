@@ -29,16 +29,16 @@ carburant_lib = { path = "path/to/carburant_lib" }
 use carburant_lib;
 ```
 2. You can use this functions:
-- get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantStruct
-- get_carburant_list() -> Vec<&'static str>
-- get_data_author() -> &'static str
-- get_lib_author() -> &'static str
-- update_data() -> Result<(), DataError>
-- get_json_data() -> Result<Vec<Station>, DataError>
-- get_city_list() -> Result<Vec<Value>, SearchError>
-- search_by_city(city: &str) -> Result<Vec<Station>, SearchError>
-- search_by_adresse(adresse: &str) -> Result<Vec<Station>, SearchError>
-- search_by_postal_code(cp: &str) -> Result<Vec<Station>, SearchError>
+- `get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
+- `get_carburant_list() -> Vec<&'static str>`
+- `get_data_author() -> &'static str`
+- `get_lib_author() -> &'static str`
+- `update_data() -> Result<(), DataError>`
+- `get_json_data() -> Result<Vec<Station>, DataError>`
+- `get_city_list() -> Result<Vec<Value>, SearchError>`
+- `search_by_city(city: &str) -> Result<Vec<Station>, SearchError>`
+- `search_by_adresse(adresse: &str) -> Result<Vec<Station>, SearchError>`
+- `search_by_postal_code(cp: &str) -> Result<Vec<Station>, SearchError>`
 
 ### Future features
 - coming soon: get_higher_price(stations: &[Value], carburant_type: &str) -> CarburantStruct
