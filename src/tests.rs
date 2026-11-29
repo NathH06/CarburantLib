@@ -56,7 +56,7 @@ fn data_lock() -> MutexGuard<'static, ()> {
 /// /!\ Le fichier réel `data_carburant.json` (s'il existe) est écrasé
 /// le temps du test, puis supprimé.
 #[cfg(test)]
-fn setup_test_data() -> (MutexGuard<'static, ()>, FileCleanup) {
+fn setup_test_data() -> (FileCleanup, MutexGuard<'static, ()>) {
     let guard = data_lock();
 
     let fixture = r#"[
@@ -95,7 +95,7 @@ fn setup_test_data() -> (MutexGuard<'static, ()>, FileCleanup) {
     ]"#;
 
     std::fs::write(DATA_FILE, fixture).expect("écriture du fixture de test");
-    (guard, FileCleanup(DATA_FILE))
+    (FileCleanup(DATA_FILE), guard)
 }
 
 // ---------------------------------------------------------------------------
@@ -174,7 +174,6 @@ fn test_get_lower_price() {
 }
 
 #[test]
-#[ignore = "nécessite une connexion réseau et écrase data_carburant.json"]
 fn test_update_data_network() {
     let _cleanup = FileCleanup(DATA_FILE);
     update_data().expect("téléchargement OK");
