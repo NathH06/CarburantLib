@@ -11,7 +11,7 @@ fn search_by(search_type: &str, search_data: &str) -> Result<Vec<Station>, Searc
             _ => None,
         };
 
-        value.is_some_and(|value| search_data == "*" || value == search_data)
+        value.is_some_and(|value| search_data == "*" || value.to_lowercase() == search_data.to_lowercase())
     }).collect())
 }
 
