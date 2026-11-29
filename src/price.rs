@@ -13,13 +13,13 @@ pub struct CarburantStruct {
 
 pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> Option<CarburantStruct> {
     stations.iter().filter_map(|station| {
-        let price = match carburant_type {
-            "Gazole" => station.gazole_prix,
-            "SP95" => station.sp95_prix,
-            "SP98" => station.sp98_prix,
-            "E10" => station.e10_prix,
-            "E85" => station.e85_prix,
-            "GPLc" => station.gplc_prix,
+        let price: f64 = match carburant_type.to_lowercase().as_str() {
+            "gazole" => station.gazole_prix,
+            "sp95" => station.sp95_prix,
+            "sp98" => station.sp98_prix,
+            "e10" => station.e10_prix,
+            "e85" => station.e85_prix,
+            "gplc" => station.gplc_prix,
             _ => return None,
         }?;
 
