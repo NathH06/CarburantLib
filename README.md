@@ -8,11 +8,12 @@ This library uses data from the French government to provide information about f
 - Fetch fuel prices from the French government API.
 - Retrieve information about gas stations, including location and available fuel types.
 - Support for multiple fuel types, including:
-    - SP95
-    - SP98
-    - E10
-    - E85
-    - Diesel
+    - `SP95`
+    - `SP98`
+    - `E10`
+    - `E85`
+    - `Gazole`
+    - `GPLc`
 - get lowest fuel prices for a specific fuel type and location.
 
 ### Installation
@@ -35,14 +36,14 @@ use carburant_lib;
 - `get_lib_author() -> &'static str`
 - `update_data() -> Result<(), DataError>`
 - `get_json_data() -> Result<Vec<Station>, DataError>`
-- `get_city_list() -> Result<Vec<Value>, SearchError>`
+- `get_city_list() -> Result<Vec<String>, SearchError>`
 - `search_by_city(city: &str) -> Result<Vec<Station>, SearchError>`
 - `search_by_adresse(adresse: &str) -> Result<Vec<Station>, SearchError>`
 - `search_by_postal_code(cp: &str) -> Result<Vec<Station>, SearchError>`
 
 ### Future features
-- coming soon: get_higher_price(stations: &[Value], carburant_type: &str) -> CarburantStruct
-- coming soon: get_average_price(stations: &[Value], carburant_type: &str) -> CarburantStruct
+- `coming soon: get_higher_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
+- `coming soon: get_average_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
 
 ### Authors and acknowledgment
 - Author of the library: Nathan H
