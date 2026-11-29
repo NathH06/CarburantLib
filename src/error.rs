@@ -11,6 +11,9 @@ pub enum DataError {
 
     #[error("invalid JSON data: {0}")]
     Serde(#[from] serde_json::Error),
+
+    #[error("empty HTTP response")]
+    EmptyResponse,
 }
 
 #[derive(Error, Debug)]
