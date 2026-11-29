@@ -24,9 +24,9 @@ pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> Option<Car
         }?;
 
         let is_dispo = station.carburants_disponibles
-            .as_ref()?
-            .iter()
-            .any(|fuel| fuel == carburant_type);
+        .as_ref()?
+        .iter()
+        .any(|fuel| fuel.to_lowercase() == carburant_type.to_lowercase());
 
         is_dispo.then_some((price, station))
     }).min_by(|(price_a, _), (price_b, _)| price_a.total_cmp(price_b))
