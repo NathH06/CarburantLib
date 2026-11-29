@@ -81,7 +81,11 @@ pub fn update_data() -> Result<(), DataError> {
     }
 
     let mut out: File = File::create(DATA_FILE_TMP)?;
-    out.write_all(&bytes)?;
+    if let Err(e) = out.write_all(&bytes) {
+        let _ = std::fs::remove_file(DATA_FILE_TMP);
+        return Err(e.into());
+    }
+
     out.flush()?;
     drop(out);
 
