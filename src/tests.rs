@@ -120,10 +120,10 @@ fn test_json_loading_and_cities() {
     let data = get_json_data().expect("lecture du JSON OK");
     assert!(!data.is_empty(), "Le JSON racine doit contenir des stations");
 
-    let cities = get_city_list().expect("liste des villes OK");
+    let cities: Vec<String> = get_city_list().expect("liste des villes OK");
     assert!(!cities.is_empty(), "La liste des villes ne doit pas être vide");
     // Vérifie que la ville "Gignac" présente dans le fixture est bien trouvée
-    assert!(cities.iter().any(|c| c.as_str() == Some("Gignac")));
+    assert!(cities.iter().any(|c| c.as_str() == "Gignac"));
 }
 
 #[test]

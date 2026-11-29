@@ -1,5 +1,4 @@
 use crate::{data::{get_json_data, Station}, error::SearchError};
-use serde_json::Value;
 
 fn search_by(search_type: &str, search_data: &str) -> Result<Vec<Station>, SearchError> {
     let stations = get_json_data()?;
@@ -16,10 +15,10 @@ fn search_by(search_type: &str, search_data: &str) -> Result<Vec<Station>, Searc
     }).collect())
 }
 
-pub fn get_city_list() -> Result<Vec<Value>, SearchError> {
-    let mut res: Vec<Value> = search_by("ville", "*")?
+pub fn get_city_list() -> Result<Vec<String>, SearchError> {
+    let mut res: Vec<String> = search_by("ville", "*")?
     .into_iter()
-    .filter_map(|station| station.ville.map(Value::String))
+    .filter_map(|station| station.ville)
     .collect();
 
     res.sort_by_cached_key(|v| v.to_string());
