@@ -61,6 +61,7 @@ fn setup_test_data() -> (MutexGuard<'static, ()>, FileCleanup) {
 
     let fixture = r#"[
         {
+            "id": 1,
             "ville": "Gignac",
             "adresse": "Route de Pézenas",
             "cp": "34150",
@@ -71,6 +72,7 @@ fn setup_test_data() -> (MutexGuard<'static, ()>, FileCleanup) {
             "sp95_prix": 1.949
         },
         {
+            "id": 2,
             "ville": "Fréjus",
             "adresse": "AVENUE DE PROVENCE",
             "cp": "83600",
@@ -81,6 +83,7 @@ fn setup_test_data() -> (MutexGuard<'static, ()>, FileCleanup) {
             "sp98_prix": 2.199
         },
         {
+            "id": 3,
             "ville": "Fréjus",
             "adresse": "ROUTE DE BARGEMON",
             "cp": "83600",
@@ -115,7 +118,7 @@ fn test_json_loading_and_cities() {
     let _guard = setup_test_data();
 
     let data = get_json_data().expect("lecture du JSON OK");
-    assert!(data.is_array(), "Le JSON racine doit être un tableau");
+    assert!(!data.is_empty(), "Le JSON racine doit contenir des stations");
 
     let cities = get_city_list().expect("liste des villes OK");
     assert!(!cities.is_empty(), "La liste des villes ne doit pas être vide");
@@ -134,7 +137,7 @@ fn test_search_functions() {
     // Test recherche par code postal
     let stations_cp = search_by_postal_code("34150").expect("recherche OK");
     assert_eq!(stations_cp.len(), 1);
-    assert_eq!(stations_cp[0]["ville"], "Gignac");
+    assert_eq!(stations_cp[0].ville.as_deref(), Some("Gignac"));
 
     // Test recherche par adresse
     let stations_addr = search_by_adresse("Route de Pézenas").expect("recherche OK");
