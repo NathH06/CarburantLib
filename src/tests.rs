@@ -6,12 +6,6 @@
 //! #[cfg(test)]
 //! mod tests;
 //! ```
-//!
-//! Les tests dépendant des données utilisent un fixture JSON temporaire
-//! écrit dans `data_carburant.json`, puis supprimé automatiquement à la fin
-//! du test. Aucun `#[ignore]` n'est donc nécessaire pour eux : la CI
-//! GitHub Actions les exécute. Seul le test réseau reste ignoré
-//! (`cargo test -- --ignored` pour le lancer).
 
 #[cfg(test)]
 use crate::*;

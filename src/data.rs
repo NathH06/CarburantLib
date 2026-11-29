@@ -89,7 +89,10 @@ pub fn update_data() -> Result<(), DataError> {
     out.flush()?;
     drop(out);
 
-    rename(DATA_FILE_TMP, DATA_FILE)?;
+    if let Err(e) = rename(DATA_FILE_TMP, DATA_FILE) {
+        let _ = std::fs::remove_file(DATA_FILE_TMP);
+        return Err(e.into());
+    }
     Ok(())
 }
 
