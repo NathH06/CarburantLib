@@ -30,7 +30,7 @@ carburant_lib = { path = "path/to/carburant_lib" }
 use carburant_lib;
 ```
 2. You can use this functions:
-- `get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
+- `get_lower_price(stations: &[Station], carburant_type: &str) -> Option<CarburantStruct>`
 - `get_carburant_list() -> Vec<&'static str>`
 - `get_data_author() -> &'static str`
 - `get_lib_author() -> &'static str`
@@ -42,8 +42,8 @@ use carburant_lib;
 - `search_by_postal_code(cp: &str) -> Result<Vec<Station>, SearchError>`
 
 ### Future features
-- `coming soon: get_higher_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
-- `coming soon: get_average_price(stations: &[Station], carburant_type: &str) -> CarburantStruct`
+- `coming soon: get_higher_price(stations: &[Station], carburant_type: &str) -> Option<CarburantStruct>`
+- `coming soon: get_average_price(stations: &[Station], carburant_type: &str) -> Option<CarburantStruct>`
 
 ### Authors and acknowledgment
 - Author of the library: Nathan H
