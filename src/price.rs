@@ -11,7 +11,7 @@ pub struct CarburantStruct {
     pub prix: f64
 }
 
-pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantStruct {
+pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> Option<CarburantStruct> {
     stations.iter().filter_map(|station| {
         let price = match carburant_type {
             "Gazole" => station.gazole_prix,
@@ -38,5 +38,5 @@ pub fn get_lower_price(stations: &[Station], carburant_type: &str) -> CarburantS
         ville: station.ville.clone().unwrap_or_default(),
         lat: station.latitude.clone().unwrap_or_default(),
         long: station.longitude.clone().unwrap_or_default(),
-    }).unwrap_or_default()
+    })
 }

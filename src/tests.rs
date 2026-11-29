@@ -144,7 +144,7 @@ fn test_get_lower_price() {
 
     // 1. Prix le plus bas du Gazole parmi les stations de Fréjus
     let stations_frejus = search_by_city("Fréjus").expect("recherche OK");
-    let best_gazole = get_lower_price(&stations_frejus, "Gazole");
+    let best_gazole = get_lower_price(&stations_frejus, "Gazole").unwrap();
 
     assert!(best_gazole.disponibility);
     assert_eq!(best_gazole.ville, "Fréjus");
@@ -152,19 +152,17 @@ fn test_get_lower_price() {
     assert!((best_gazole.prix - 2.033).abs() < 1e-6);
 
     // 2. Carburant disponible uniquement à une station (SP98)
-    let best_sp98 = get_lower_price(&stations_frejus, "SP98");
+    let best_sp98 = get_lower_price(&stations_frejus, "SP98").unwrap();
     assert!(best_sp98.disponibility);
     assert!((best_sp98.prix - 2.199).abs() < 1e-6);
 
     // 3. Carburant absent de la zone (SP95 n'est vendu qu'à Gignac)
     let best_sp95 = get_lower_price(&stations_frejus, "SP95");
-    assert!(!best_sp95.disponibility);
-    assert_eq!(best_sp95.prix, 0.0);
+    assert!(best_sp95.is_none());
 
     // 4. Carburant totalement inexistant
     let best_inconnu = get_lower_price(&stations_frejus, "Diesel");
-    assert!(!best_inconnu.disponibility);
-    assert_eq!(best_inconnu.prix, 0.0);
+    assert!(best_inconnu.is_none());
 }
 
 #[test]
